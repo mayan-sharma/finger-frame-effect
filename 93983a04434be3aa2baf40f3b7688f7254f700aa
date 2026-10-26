@@ -1,0 +1,31 @@
+server/document.js
+  db4f8de5bd808c45 4-7,12-14
+package.json
+  db4f8de5bd808c45 9-12,14-26,31-35,38
+server/server.js
+  db4f8de5bd808c45 19-21
+src/js/routes/index.js
+  db4f8de5bd808c45 1-11
+src/js/containers/Stage/Stage.js
+  db4f8de5bd808c45 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.7",
+  "base_commit_sha": "93983a04434be3aa2baf40f3b7688f7254f700aa",
+  "prompts": {
+    "db4f8de5bd808c45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa5d0f82-4a01-44cf-8104-3380588730fc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "mayan.sharma@1mg.com",
+      "messages": [],
+      "total_additions": 91,
+      "total_deletions": 4,
+      "accepted_lines": 90,
+      "overriden_lines": 0
+    }
+  }
+}
