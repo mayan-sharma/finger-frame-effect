@@ -1,0 +1,23 @@
+test/smoke.mjs
+  db4f8de5bd808c45 108-110,115-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.7",
+  "base_commit_sha": "23de4d4fe99809e04b1c7111515f4289cf8e6b89",
+  "prompts": {
+    "db4f8de5bd808c45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa5d0f82-4a01-44cf-8104-3380588730fc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mayan Sharma <delhi.mayansharma@gmail.com>",
+      "messages": [],
+      "total_additions": 7,
+      "total_deletions": 0,
+      "accepted_lines": 7,
+      "overriden_lines": 0
+    }
+  }
+}
