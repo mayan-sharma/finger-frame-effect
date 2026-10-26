@@ -105,10 +105,17 @@ function stopServer(child) {
 const ids = await (async () => {
   const page = await browser.newPage();
   await page.goto(base + "?demo");
+  // The chips are built once the page hydrates and loads the app, which can
+  // be well after the load event on a slow machine.
+  await page.waitForSelector("#hint .fx", { timeout: 30000 });
   const list = await page.$$eval("#hint .fx", (els) => els.map((el) => el.dataset.id));
   await page.close();
   return list;
 })();
+if (!ids.length) {
+  console.error("Found no effects on the page, so nothing would be tested");
+  process.exit(1);
+}
 
 const jobs = [];
 for (const id of ids) jobs.push({ id, query: `?demo&fx=${id}`, frames: 360, expect: id, mode: "demo" },
