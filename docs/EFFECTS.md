@@ -61,7 +61,7 @@ of a blank screen.
 | `render(t)` | Every frame, after the camera feed (and the frame) are on the stage. |
 | `enter()` | Your effect was just selected. |
 | `reset()` | Another effect was selected. Drop transient state. It runs for every non-selected effect on each switch, so keep it cheap and idempotent. |
-| `trigger()` | The `f` key: fire the effect without the gesture. Good for demos, and for people whose hands the tracker struggles with. |
+| `trigger()` | The `f` key (the ⚡ button on a touch screen): fire the effect without the gesture. Good for demos, and for people whose hands the tracker struggles with. |
 | `cycle(step)` | Next or previous variant: an up/down slide, ArrowUp/ArrowDown, or pressing the effect's key again. `step` is `1` or `-1`. Return the status text to flash. |
 | `chipLabel()` | The chip's text, if it should show more than the name (Portal shows its current world). |
 | `onKey(key)` | Any other key, lower-cased. Return `true` if you handled it. Only the live effect sees keys, so `k`, `l` and `s` are free to reuse. `f` is the trigger, and digits and most letters switch effects. |

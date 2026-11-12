@@ -3,7 +3,7 @@
 
 import EFFECT_LIST from "../effects/index.js";
 import { buildRegistry } from "./registry.js";
-import { flashStatus, hintEl } from "./ui.js";
+import { fireEl, flashStatus, hintEl } from "./ui.js";
 import { ensureFace, ensureSegmenter } from "./vision.js";
 import { clearSparks, clearShake } from "../lib/fx.js";
 
@@ -67,6 +67,12 @@ export function refreshChips() {
     const label = el.querySelector(".n");
     if (label && effects[j].chipLabel) label.textContent = effects[j].chipLabel();
   });
+  fireEl.classList.toggle("show", !!effects[current].trigger);
+  // On a phone the chips are one scrolling row: keep the live one in view.
+  const chip = hintEl.children[current];
+  if (chip && hintEl.scrollWidth > hintEl.clientWidth) {
+    hintEl.scrollTo({ left: chip.offsetLeft - (hintEl.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
+  }
 }
 
 // Steps the live effect's variant. Returns false when it has none.

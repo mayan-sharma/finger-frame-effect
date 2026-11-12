@@ -37,6 +37,9 @@ function Stage() {
             <button id="sound" type="button" title="Sound (m)" aria-label="Mute sound">
                 🔊
             </button>
+            <button id="fire" type="button" title="Fire (f)" aria-label="Fire the effect">
+                ⚡
+            </button>
         </>
     )
 }

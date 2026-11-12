@@ -84,3 +84,47 @@ body { font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
   border: 1px solid rgba(255,255,255,0.08); color: #e8ecf1; font-size: 16px;
 }
 #sound:hover { background: rgba(30, 34, 40, 0.8); }
+
+/* Fire button: `f` for touch screens. Shown only on a touch screen, and only
+   for effects that have a trigger. */
+#fire {
+  position: fixed; right: 18px; bottom: 76px; display: none;
+  width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 170, 60, 0.2); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 170, 60, 0.45); color: #ffc46b; font-size: 22px;
+}
+#fire:active { background: rgba(255, 170, 60, 0.4); }
+
+/* Touch screens: the stage owns every gesture (swipes switch effects), no
+   key hints, and taps don't flash grey. */
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+#stage { touch-action: none; }
+#hint, #sound, #fire { touch-action: manipulation; }
+@media (pointer: coarse) {
+  #hint .fx .k { display: none; }
+  #fire.show { display: block; }
+}
+
+/* Phones: one scrolling row of chips instead of a wall of them, the status
+   pill under the top row and allowed to wrap, and no knob readout (there is
+   no room for it, and it is a debug view). */
+@media (max-width: 640px) {
+  #status {
+    top: calc(64px + env(safe-area-inset-top));
+    max-width: calc(100vw - 32px); width: max-content;
+    white-space: normal; text-align: center; line-height: 1.35;
+  }
+  #knobs { display: none; }
+  #badge { top: calc(20px + env(safe-area-inset-top)); left: 16px; right: auto; }
+  #sound { top: calc(14px + env(safe-area-inset-top)); right: 16px; width: 40px; height: 40px; }
+  #hint {
+    left: 12px; right: 12px; transform: none; max-width: none;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    flex-wrap: nowrap; justify-content: flex-start;
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #hint::-webkit-scrollbar { display: none; }
+  #hint .fx { padding: 10px 14px; font-size: 14px; scroll-snap-align: center; flex: none; }
+  #fire { right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

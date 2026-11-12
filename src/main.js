@@ -11,7 +11,7 @@
 // ?try=<file> (load src/effects/<file>.js, unlisted), plus per-effect ones
 // such as Portal's ?scene=1 and Speech Bubbles' ?lang=hi-IN.
 
-import { demoMode, enterDemoMode, urlParams } from "./core/env.js";
+import { demoMode, enterDemoMode, touchScreen, urlParams } from "./core/env.js";
 import { bindInput } from "./core/input.js";
 import { tick } from "./core/loop.js";
 import { addEffect, buildChips, currentEffect, findEffect, registry, setEffect } from "./core/runtime.js";
@@ -63,7 +63,9 @@ async function boot() {
   if (demoMode) {
     badgeEl.classList.add("show");
     const keys = registry.map((r) => r.key).filter(Boolean);
-    setStatus(`Demo mode — synthetic frame, keys ${describeKeys(keys)} switch effects`);
+    setStatus(touchScreen
+      ? "Demo mode — synthetic frame, swipe or tap the chips to switch effects"
+      : `Demo mode — synthetic frame, keys ${describeKeys(keys)} switch effects`);
   }
   if (tryError) setStatus(tryError);
   requestAnimationFrame(tick);

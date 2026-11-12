@@ -93,6 +93,11 @@ Strange Portal's world). On the frame-less effects, `f` fires the current one
 without the gesture. `k` toggles the Matrix rain, `l` lights Smoke's
 cigarette, and `s` saves the newest Polaroid.
 
+**On a phone or tablet**, swipe the screen left / right to change effect and
+up / down to step its variant, or scroll the chip row and tap a chip. The ⚡
+button is `f`. Phones only allow the camera over HTTPS, so open the app from
+an HTTPS URL; over plain `http://` on your network it falls back to the demo.
+
 **Sound** is synthesized in the page, so there are no audio files. Browsers
 only allow audio after a click or a key press, so it starts with your first
 one. `m` or the speaker button in the corner mutes it, and that's remembered.

@@ -4,6 +4,7 @@
 const statusEl = document.getElementById("status");
 export const badgeEl = document.getElementById("badge");
 export const hintEl = document.getElementById("hint");
+export const fireEl = document.getElementById("fire");
 
 export const FRAME_HINT = "Show both hands — thumb + index like a picture frame 🤳";
 
