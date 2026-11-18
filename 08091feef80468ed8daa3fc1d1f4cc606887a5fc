@@ -1,0 +1,36 @@
+src/effects/water-breathing.js
+  73a7e1fee8a4151c 1-11,13-36,39-40,44-49,51-53,57-62,66-165,167-169,171-187,190-205,207-208,212-213,215-219,222-230,249-250,268,270-275,277-278,280-287,293-294,301,305-312,314-317,324-326,328-332,334-383,393-407,410,419-421,424-429,443-447,463-468,478-485,517-540,545-548,550-555,563-564,567-571,573-582,584-590,592-611,624-641,644,648-651,657,659,662-663,666-734,736-742,746,749,755,759,761-776,781-789,791-847,851-854,856-865,870,872-886,888-889,893,903,907-913,915-921,923,928-931,934-935,937-953,955-956,959,962-1009,1011-1031,1033-1054,1056-1058,1067-1070,1075-1077,1079-1081,1083,1085-1086,1088-1090,1092-1155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.7",
+  "base_commit_sha": "08091feef80468ed8daa3fc1d1f4cc606887a5fc",
+  "prompts": {
+    "23e96bb2e9a55bdb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "635e1221-c9d9-41df-bcd4-ff61e0ccf972",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Mayan Sharma <delhi.mayansharma@gmail.com>",
+      "messages": [],
+      "total_additions": 1011,
+      "total_deletions": 6,
+      "accepted_lines": 979,
+      "overriden_lines": 32
+    },
+    "73a7e1fee8a4151c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e182fb5e-5272-435a-ae01-88abdf00c5b8",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Mayan Sharma <delhi.mayansharma@gmail.com>",
+      "messages": [],
+      "total_additions": 1717,
+      "total_deletions": 844,
+      "accepted_lines": 858,
+      "overriden_lines": 111
+    }
+  }
+}
