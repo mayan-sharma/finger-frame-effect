@@ -264,13 +264,35 @@ const SOUND_DEFS = {
   click(out, t, p) {
     osc("square", t, 0.03, 1800 * p).connect(env(t, 0.08, 0.001, 0.03)).connect(out);
   },
+  // Water thrown through the air: a wet slap, and the fizz after it.
+  splash(out, t, p, dur = 0.5) {
+    noise(t, dur).connect(filter("bandpass", 1400 * p, 500 * p, t, dur, 0.9)).connect(env(t, 0.7, 0.012, dur)).connect(out);
+    noise(t, dur).connect(filter("highpass", 5000, 3500, t, dur)).connect(env(t, 0.25, 0.03, dur * 0.8)).connect(out);
+  },
+  // A breaker coming down: a long low crash that hisses out. `duration` is the tail.
+  wave(out, t, p, dur = 2.6) {
+    noise(t, dur).connect(filter("lowpass", 3200 * p, 220, t, dur)).connect(env(t, 1, 0.06, dur)).connect(out);
+    noise(t, dur).connect(filter("highpass", 4200, 2600, t, dur)).connect(env(t, 0.3, 0.25, dur * 0.9)).connect(out);
+    osc("sine", t, dur * 0.5, 60 * p, 30).connect(env(t, 0.8, 0.03, dur * 0.5)).connect(out);
+  },
+  // Something enormous opening its throat: a low growl that swells and breaks up.
+  roar(out, t, p, dur = 1.5) {
+    const o = osc("sawtooth", t, dur, 70 * p, 46 * p);
+    const wob = osc("sine", t, dur, 27);
+    const depth = ac.createGain();
+    depth.gain.value = 14 * p;
+    wob.connect(depth).connect(o.frequency);
+    o.connect(filter("lowpass", 300, 1100 * p, t, dur * 0.5, 4)).connect(env(t, 0.6, dur * 0.35, dur * 0.65)).connect(out);
+    noise(t, dur).connect(filter("bandpass", 350 * p, 1300 * p, t, dur, 1.4)).connect(env(t, 0.55, dur * 0.4, dur * 0.6)).connect(out);
+  },
 };
 
 export const SOUNDS = Object.keys(SOUND_DEFS);
 
 // How much of each sound goes to the hall. Small, close sounds stay dry.
 const REVERB = { boom: 0.6, gong: 0.8, swell: 0.5, blast: 0.4, shimmer: 0.6, crackle: 0.3,
-                 bang: 0.25, thud: 0.2, snap: 0.25, rewind: 0.4, whoosh: 0.3 };
+                 bang: 0.25, thud: 0.2, snap: 0.25, rewind: 0.4, whoosh: 0.3,
+                 splash: 0.3, wave: 0.6, roar: 0.7 };
 
 // Plays `name`: your sample if sounds.json has one, otherwise the synthesized
 // sound. Returns whether anything played.
@@ -313,7 +335,7 @@ export function playSound(name, { volume = 1, pitch = 1, pan = null, delay = 0, 
 
 // Names with no synthesized sound: effects play them only when you have
 // supplied a recording.
-const SAMPLE_ONLY = new Set(["ryoiki-tenkai", "muryo-kusho"]);
+const SAMPLE_ONLY = new Set(["ryoiki-tenkai", "muryo-kusho", "fukuma-mizushi"]);
 
 // --- Held sounds ------------------------------------------------------------
 
@@ -374,6 +396,17 @@ const HUM_DEFS = {
     h.filter = filter("lowpass", 200, 200, h.t, 1, 1);
     s.connect(h.filter).connect(h.gain);
     h.set = (level, p) => h.filter.frequency.setTargetAtTime((120 + 500 * level) * p, ac.currentTime, 0.08);
+  },
+  // Running water: noise through a band that opens as it runs harder.
+  stream(h) {
+    const s = ac.createBufferSource();
+    s.buffer = noiseBuf;
+    s.loop = true;
+    s.start(h.t);
+    h.oscs = [s];
+    h.filter = filter("bandpass", 700, 700, h.t, 1, 0.8);
+    s.connect(h.filter).connect(h.gain);
+    h.set = (level, p) => h.filter.frequency.setTargetAtTime((500 + 1900 * level) * p, ac.currentTime, 0.08);
   },
 };
 

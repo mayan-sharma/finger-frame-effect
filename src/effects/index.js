@@ -24,6 +24,8 @@ import speechBubbles from "./speech-bubbles.js";
 import polaroid from "./polaroid.js";
 import spiritBomb from "./spirit-bomb.js";
 import asciiCam from "./ascii-cam.js";
+import malevolentShrine from "./malevolent-shrine.js";
+import waterBreathing from "./water-breathing.js";
 
 export default [
   pixelate, blur, noir, glitch, matrix, portal,
@@ -32,4 +34,5 @@ export default [
   infiniteVoid, hollowPurple, shadowClone,
   strangePortal, speechBubbles, polaroid,
   spiritBomb, asciiCam,
+  malevolentShrine, waterBreathing,
 ];

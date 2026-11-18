@@ -99,10 +99,11 @@ export { comicPops, drawPops, POP_S } from "./lib/comic.js";
 //       Returns false if nothing played. A recording listed in
 //       sounds/sounds.json under the same name plays instead.
 //   hum(name, level 0..1, pitch)  a held sound; call every frame. It fades
-//       out once you stop calling. Names: charge, laser, rumble, drone.
+//       out once you stop calling. Names: charge, laser, rumble, drone,
+//       stream.
 //   SOUNDS: every one-shot name (bang, tink, snikt, whoosh, slash, snap,
 //       thwip, boom, blast, shutter, poof, stretch, boing, thud, shimmer,
-//       crackle, flick, rewind, gong, swell, click).
+//       crackle, flick, rewind, gong, swell, click, splash, wave, roar).
 export { hum, playSound, SOUNDS } from "./lib/sound.js";
 
 // --- Demo stand-ins ------------------------------------------------------------

@@ -41,6 +41,29 @@ const FACE_MODEL_URL =
 export let landmarker = null;
 export let cameraReady = false;
 
+// What is up, for the loading panel: the camera and each model, each
+// "idle" (not asked for), "loading", "ready" or "error".
+export const loadState = { camera: "idle", hands: "idle", face: "idle", mask: "idle" };
+let loadWatcher = null;
+
+// `fn(loadState)` runs now and after every change.
+export function watchLoadState(fn) {
+  loadWatcher = fn;
+  fn(loadState);
+}
+
+function setLoad(key, state) {
+  if (demoMode) return;            // a load that finishes after the fallback to demo
+  loadState[key] = state;
+  if (loadWatcher) loadWatcher(loadState);
+}
+
+// Demo mode uses none of them: forget whatever was loading.
+export function clearLoadState() {
+  for (const k of Object.keys(loadState)) loadState[k] = "idle";
+  if (loadWatcher) loadWatcher(loadState);
+}
+
 // Person segmentation, started by the first effect that needs it.
 let visionLib = null;
 export let segmenter = null;
@@ -101,8 +124,19 @@ function loadVision() {
 }
 
 export async function initTracker() {
+  setLoad("hands", "loading");
+  try {
+    landmarker = await createHandTracker();
+    setLoad("hands", "ready");
+  } catch (err) {
+    setLoad("hands", "error");
+    throw err;
+  }
+}
+
+async function createHandTracker() {
   const { mod, fileset } = await loadVision();
-  landmarker = await createWithFallback("Hand tracker", (delegate) => mod.HandLandmarker.createFromOptions(fileset, {
+  return createWithFallback("Hand tracker", (delegate) => mod.HandLandmarker.createFromOptions(fileset, {
     baseOptions: {
       modelAssetPath:
         "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
@@ -117,13 +151,29 @@ export async function initTracker() {
 }
 
 export async function initCamera() {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
-    audio: false,
-  });
-  video.srcObject = stream;
-  await video.play();
-  cameraReady = true;
+  setLoad("camera", "loading");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false,
+    });
+    video.srcObject = stream;
+    await video.play();
+    cameraReady = true;
+    setLoad("camera", "ready");
+  } catch (err) {
+    setLoad("camera", "error");
+    throw err;
+  }
+}
+
+// Turns the camera off again, when the app falls back to demo mode after it
+// had already started.
+export function stopCamera() {
+  cameraReady = false;
+  const stream = video.srcObject;
+  if (stream && stream.getTracks) for (const track of stream.getTracks()) track.stop();
+  video.srcObject = null;
 }
 
 // --- Selfie segmentation ---------------------------------------------------
@@ -132,6 +182,7 @@ export async function initCamera() {
 export async function ensureSegmenter() {
   if (demoMode || segState === "loading" || segState === "ready") return;
   segState = "loading";
+  setLoad("mask", "loading");
   try {
     const { mod, fileset } = await loadVision();
     segmenter = await createWithFallback("Segmenter", (delegate) => mod.ImageSegmenter.createFromOptions(fileset, {
@@ -141,9 +192,11 @@ export async function ensureSegmenter() {
       outputCategoryMask: false,
     }));
     segState = "ready";
+    setLoad("mask", "ready");
   } catch (err) {
     console.warn("Segmenter unavailable:", err);
     segState = "error";
+    setLoad("mask", "error");
     flashStatus(`Person mask unavailable (${errText(err)}) — reselect the effect to retry`, 5000);
   }
 }
@@ -180,6 +233,7 @@ export function commitMask() {
 export async function ensureFace() {
   if (demoMode || faceState === "loading" || faceState === "ready") return;
   faceState = "loading";
+  setLoad("face", "loading");
   try {
     const { mod, fileset } = await loadVision();
     faceLandmarker = await createWithFallback("Face tracker", (delegate) => mod.FaceLandmarker.createFromOptions(fileset, {
@@ -189,9 +243,11 @@ export async function ensureFace() {
       outputFaceBlendshapes: true,   // Laser Eyes' brow raise
     }));
     faceState = "ready";
+    setLoad("face", "ready");
   } catch (err) {
     console.warn("Face tracker unavailable:", err);
     faceState = "error";
+    setLoad("face", "error");
     flashStatus(`Face tracker unavailable (${errText(err)}) — reselect the effect to retry`, 5000);
   }
 }

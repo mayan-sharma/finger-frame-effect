@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "finger-frame",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["catalyst", "start", "NODE_SERVER_PORT=3017"],
+      "port": 3017
+    }
+  ]
+}

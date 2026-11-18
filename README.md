@@ -11,7 +11,7 @@ needs a webcam; add `?demo` to try it without one. The live page is the last
 static build from before the app moved to Catalyst, so run it locally for the
 current version.
 
-- **22 effects**: 8 inside the frame, 14 driven by hand poses or your face,
+- **24 effects**: 8 inside the frame, 16 driven by hand poses or your face,
   with synthesized sound.
 - **A [Catalyst](https://catalyst.1mg.com) app.** Clone, `npm install`,
   `npm start`. The effects are plain ES modules, and MediaPipe loads from a CDN.
@@ -86,6 +86,8 @@ conventions. [CONTRIBUTING.md](CONTRIBUTING.md) covers the rest.
 | p | Polaroid: the frame is a camera; squeeze it to take a shot, which prints, develops and lands in a pile |
 | a | Spirit Bomb (no frame): raise both open hands to gather light, throw them down |
 | d | ASCII Cam: the frame turns to text; press again to cycle palettes (Color / Terminal / Amber / Mono) |
+| g | Malevolent Shrine (no frame): press your hands together for a Domain Expansion; swing a hand or tap to cut |
+| h | Water Breathing (no frame): point and sweep, and water follows your finger; three circles wake the dragon |
 
 ← / → or clicking the canvas cycle effects. ↑ / ↓, or pressing the current
 effect's key again, step its variant (Portal's world, Matrix front/behind,
@@ -256,6 +258,8 @@ runs each one on stand-ins.
 | u | **Shadow Clone** | Both hands in the two-finger pose, held together | Hold it 0.4 s; again to dispel | 影分身の術: four clones poof out of smoke on either side. Each is your live cut-out (person mask) replayed a different beat late from a ring buffer, so they move like separate people. The back pair is smaller and darker, and the real you stays in front. |
 | i | **Strange Portal** | ☝️ index up, ring + pinky curled | Trace a circle in the air | Sparks follow your fingertip; close the loop and a ring of molten sparks spins open at that size and place, throwing sparks off its rim and lighting the room orange. Inside is another world: first the Mirror Dimension (the room folded into a turning kaleidoscope), then Space, Synthwave and Sunset. A vertical slide changes the world. Draw a circle over it to close it; draw one elsewhere and it moves there. A loop counts once it sweeps 315° round its own centre and stays round, so a wave or zigzag doesn't open one. |
 | o | **Speech Bubbles** | Just talk (allow the microphone) | Each pause ends a bubble | Live speech recognition fills a comic bubble beside your head, with its tail on your mouth, as you speak. It sits on whichever side has more room. The next words start a new bubble and the old ones stack up and float away. Talk with your mouth wide open and it's a shout: a jagged yellow burst in red capitals. With no recogniser, no mic or no network, a moving mouth still gets a bubble of animated dots. Uses Chrome's Web Speech API, which sends the audio to Google's speech service. |
+| g | **Malevolent Shrine** | 🙏 both open hands upright, pressed together | Hold it half a second; again to collapse. Swing a hand or tap to cut | Domain Expansion as an ink painting. The screen flashes to bare paper with you as a black silhouette and one brush stroke across it; then the domain soaks in from your hands like ink through wet paper, with a dark wet edge, and the painting is made in front of you: a red sun in one stroke, mountains in grey wash, the horned and fanged shrine on its mound of skulls and the giant ribs rising from the ground up, 伏魔御厨子 written down the side a character at a time, and last a red seal stamped under it. You are drawn in ink too (person mask), and the scene shifts with where you stand. The domain cuts by itself in brush strokes that slide the world apart and fling ink; every 8 s a lattice of 27 dices the screen, the picture snaps to a negative, and one great cleave ends it. Closing draws the ink back into your hands. |
+| h | **Water Breathing** | ☝️ index finger up: it is the blade | Sweep it; draw three full circles; then shove your hand at the camera | 水の呼吸, as a real fluid: a GPU fluid simulation runs over the camera, and your finger drags water through it, so the stream curls, sheds eddies, froths and falls by itself. The water bends and tints the room behind it and glows. An eddy turns at your fingertip while it rests. Every full circle makes the flow stronger (壱, 弐) and the third is the Tenth Form, 生生流転 Constant Flux: a dragon, here a living current with a lit eye, that rides your hand. Shove at the camera and it leaves you, winds twice round your body (behind you, through the person mask), climbs over your head and comes down the lens. White water fills the room, churns, and drains away. A fist puts the blade away and the dragon comes apart. Needs WebGL2 with float render targets (it falls back to a plain glow without). |
 | a | **Spirit Bomb** | Both open hands raised high | Throw them down, or shove at the camera | The light drains out of the room into a sphere gathering above your hands, in streams from every corner, until the screen is dark but for it. Throw it and it comes crashing toward you in a blinding impact as the light floods back. Lower your hands slowly instead and it fizzles. |
 
 - **Snap** needs the person mask, and you can only disappear if something

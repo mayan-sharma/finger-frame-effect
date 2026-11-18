@@ -16,8 +16,8 @@ import { bindInput } from "./core/input.js";
 import { tick } from "./core/loop.js";
 import { addEffect, buildChips, currentEffect, findEffect, registry, setEffect } from "./core/runtime.js";
 import { resize } from "./core/stage.js";
-import { badgeEl, FRAME_HINT, setStatus } from "./core/ui.js";
-import { initCamera, initTracker } from "./core/vision.js";
+import { badgeEl, FRAME_HINT, setStatus, showLoadState } from "./core/ui.js";
+import { clearLoadState, initCamera, initTracker, stopCamera, watchLoadState } from "./core/vision.js";
 
 // ?try=<name> runs src/effects/<name>.js without listing it in index.js, and
 // starts on it: the quickest way to work on a new effect.
@@ -44,20 +44,26 @@ if (urlParams.has("try")) {
 
 buildChips();
 bindInput();
+watchLoadState(showLoadState);
 if (start >= 0) setEffect(start, { repeatCycles: false });
 
 async function boot() {
+  // The loop runs from the start, so the page is alive (and the camera shows
+  // as soon as it is up) while the models are still downloading.
+  requestAnimationFrame(tick);
   if (!demoMode) {
     try {
-      setStatus("Loading hand tracker…");
-      await initTracker();
-      setStatus("Starting camera…");
-      await initCamera();
+      // The camera and the hand tracker start side by side; the loading
+      // panel says how far each has got.
+      setStatus("Getting ready — allow the camera if asked");
+      await Promise.all([initCamera(), initTracker()]);
       const fx = currentEffect();
       setStatus(fx.kind === "overlay" ? fx.hint : FRAME_HINT);
     } catch (err) {
       console.warn("Falling back to demo mode:", err);
       enterDemoMode();
+      stopCamera();
+      clearLoadState();
     }
   }
   if (demoMode) {
@@ -68,7 +74,6 @@ async function boot() {
       : `Demo mode — synthetic frame, keys ${describeKeys(keys)} switch effects`);
   }
   if (tryError) setStatus(tryError);
-  requestAnimationFrame(tick);
 }
 
 // "1-0 / q-p / a d" for the default keys: runs of one keyboard row joined.

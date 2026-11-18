@@ -31,6 +31,7 @@ recordings, and are silent without one:
 | ---- | ------ | ---- |
 | `ryoiki-tenkai` | Infinite Void | as the domain opens (領域展開) |
 | `muryo-kusho` | Infinite Void | with its title card, 1.5 s later (無量空処) |
+| `fukuma-mizushi` | Malevolent Shrine | with its title card, 1.5 s in (伏魔御厨子). It also plays `ryoiki-tenkai` as it opens |
 
 Only use recordings you have the rights to, and don't commit them: please
 don't add copyrighted clips to the repository.

@@ -30,7 +30,8 @@ function Stage() {
         <>
             <canvas id="stage" />
             <video id="cam" playsInline muted style={{ display: "none" }} />
-            <div id="status">Loading hand tracker…</div>
+            <div id="status">Starting…</div>
+            <div id="models" className="hidden" aria-live="polite" />
             <div id="badge">demo mode</div>
             <div id="knobs" className="hidden" />
             <div id="hint" />
